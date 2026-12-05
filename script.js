@@ -4,6 +4,8 @@ const ACADEMICS = {
   totalSemesters: 12,
   semestersPerYear: 3,
   currentSemester: 5,
+  // Official CGPA from the university result. Shown instead of the value worked out from the grades below.
+  officialCgpa: 3.986,
   semesters: [
     {
       sgpa: 4.0,
@@ -55,7 +57,7 @@ const semesters = ACADEMICS.semesters.map((s) => ({
 const completed = semesters.length;
 const totalCredits = semesters.reduce((sum, s) => sum + s.credits, 0);
 // CGPA is credit-weighted: sum(SGPA x semester credits) / total credits
-const cgpa = semesters.reduce((sum, s) => sum + s.sgpa * s.credits, 0) / totalCredits;
+const cgpa = ACADEMICS.officialCgpa ?? semesters.reduce((sum, s) => sum + s.sgpa * s.credits, 0) / totalCredits;
 
 // ===== Academics UI =====
 const yearOf = (sem) => Math.ceil(sem / ACADEMICS.semestersPerYear);
